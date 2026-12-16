@@ -29,16 +29,25 @@ structure ProofResponse (Claim : Prop) where
   claimVersion : String
   outcome : ProofOutcome Claim
 
-/-- Only the proved branch yields the requested mathematical proposition. -/
-theorem proved_response_sound {Claim : Prop}
-    (response : ProofResponse Claim)
-    (h : response.outcome = ProofOutcome.proved certificate) :
-    Claim := by
-  cases response with
-  | mk _ _ _ _ outcome =>
-    cases outcome with
-    | proved certificate => exact certificate.proof
-    | notEstablished _ => cases h
-    | unsupported _ => cases h
+/-- Extract only the proof-carrying branch; other outcomes produce no certificate. -/
+def checkedProof {Claim : Prop} : ProofOutcome Claim → Option (ProofCertificate Claim)
+  | .proved certificate => some certificate
+  | .notEstablished _ => none
+  | .unsupported _ => none
+
+/-- If the interface extracts a certificate, its proposition follows from the proof term. -/
+theorem checked_proof_sound {Claim : Prop}
+    (outcome : ProofOutcome Claim)
+    (certificate : ProofCertificate Claim)
+    (h : checkedProof outcome = some certificate) : Claim := by
+  cases outcome with
+  | proved proofCertificate =>
+      simp [checkedProof] at h
+      cases h
+      exact proofCertificate.proof
+  | notEstablished reason =>
+      simp [checkedProof] at h
+  | unsupported reason =>
+      simp [checkedProof] at h
 
 end CAP.Interop
