@@ -14,7 +14,7 @@ def checkedProof {Claim : Prop} : ProofOutcome Claim → Option (ProofCertificat
   | .notEstablished _ => none
   | .unsupported _ => none
 
-/-- Independent challenge statement for the checked-proof soundness result. -/
+/-- Separately maintained challenge statement for the checked-proof soundness result. -/
 theorem checked_proof_sound {Claim : Prop}
     (outcome : ProofOutcome Claim)
     (certificate : ProofCertificate Claim)
