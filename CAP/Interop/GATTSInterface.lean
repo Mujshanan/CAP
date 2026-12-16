@@ -44,7 +44,7 @@ theorem checked_proof_sound {Claim : Prop}
   | proved proofCertificate =>
       simp [checkedProof] at h
       cases h
-      exact proofCertificate.proof
+      exact certificate.proof
   | notEstablished reason =>
       simp [checkedProof] at h
   | unsupported reason =>
