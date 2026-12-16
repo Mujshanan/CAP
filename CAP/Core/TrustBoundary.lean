@@ -16,8 +16,8 @@ structure TrustManifest where
   unverifiedProvenance : List String
 
 /-- A theorem established without additional assumptions in its local proof term. -/
-def KernelDerived (P : Prop) (certificate : ProofCertificate P) : Prop :=
-  certificate.proof
+def KernelDerived (P : Prop) (_certificate : ProofCertificate P) : Prop :=
+  P
 
 theorem kernel_derived_holds {P : Prop}
     (certificate : ProofCertificate P) : KernelDerived P certificate :=
