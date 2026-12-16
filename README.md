@@ -31,3 +31,9 @@ lake exe cap
 The intended interaction is certificate-based and versioned. GATTS may request a proof task from CAP; CAP returns a checkable proof artifact and explicit assumptions; CAL validates the evidence package and its admissibility. No layer silently substitutes its acceptance semantics for another.
 
 The initial shared benchmark is the Navier–Stokes/CMI correspondence audit inherited from the GATTS research line. This is an infrastructure benchmark, not a claim that the CMI problem has been solved.
+
+## Lean tooling
+
+See [Lean tooling and verification stack](docs/LEAN_TOOLING.md). The pinned Lean 4.19.0 build remains the compatibility baseline. A separate Lean 4.35.0 `lake check --paranoid` CI lane is enabled:
+
+- [Independent audit workflow](https://github.com/Mujshanan/CAP/actions/workflows/lean-independent-audit.yml)
