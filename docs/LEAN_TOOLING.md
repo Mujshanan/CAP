@@ -89,7 +89,7 @@ CAP constructs and checks mathematical proof evidence. GATTS decides which proof
 ## 8. Active comparator and trust-audit workflow
 
 The `tools/lean-verification-stack-v1` branch adds:
-- `CAPChallenge.lean`: a separately maintained challenge-side contract for `CAP.Interop.checked_proof_sound`; its proof is intentionally left as a challenge hole.
+- `CAPChallenge.lean`: separately maintained challenge-side contracts for `CAP.Interop.checked_proof_sound`, `checkedProof_notEstablished_none`, and `checkedProof_unsupported_none`; its proof is intentionally left as a challenge hole.
 - `comparator.json`: fixes the challenge module, solution module, theorem name and permitted standard axioms.
 - `CAP/TrustAudit.lean`: prints axiom dependencies for certificate soundness, certificate composition and the GATTS-facing checked-proof theorem.
 - `.github/workflows/lean-comparator.yml`: runs `lake comparator --paranoid --json` on Lean 4.35.0 in a clean, sandbox-capable Linux job, and separately prints the theorem trust-cone report.
