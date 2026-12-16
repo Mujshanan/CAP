@@ -84,3 +84,29 @@ These tools may help find lemmas, organize proof obligations, review theorem sta
 ## Trust rule
 
 CAP constructs and checks mathematical proof evidence. GATTS decides which proof or computational task to attempt. CAL validates the evidence package and provenance. No AI agent, search tool, numerical solver, dependency visualizer, or documentation generator can independently declare a theorem proved.
+
+
+## 8. Active comparator and trust-audit workflow
+
+The `tools/lean-verification-stack-v1` branch adds:
+- `CAPChallenge.lean`: separately maintained challenge-side contracts for `CAP.Interop.checked_proof_sound`, `checkedProof_notEstablished_none`, and `checkedProof_unsupported_none`; its proof is intentionally left as a challenge hole.
+- `comparator.json`: fixes the challenge module, solution module, theorem name and permitted standard axioms.
+- `CAP/TrustAudit.lean`: prints axiom dependencies for certificate soundness, certificate composition and the GATTS-facing checked-proof theorem.
+- `.github/workflows/lean-comparator.yml`: runs `lake comparator --paranoid --json` on Lean 4.35.0 in a clean, sandbox-capable Linux job, and separately prints the theorem trust-cone report.
+
+The challenge library is registered only in the isolated comparator CI checkout. The challenge's `sorry` is intentional and is not part of the normal CAP library's default paranoid-check target. The challenge is a separate copy, not a third-party-authored specification. A human reviewer must validate challenge-to-paper correspondence before relying on it as an independent specification.
+
+
+## 9. Additional active analysis and build-integrity correction
+
+- **lean4-dep-audit** runs in a separate Lean 4.29.0 job, pinned to upstream commit `5289de326e9b5a60e805f0a3f0b51cc2b73b57a3`. It audits the transitive dependency cone of `CAP.Interop.checked_proof_sound` and uploads JSON. The successful run reported 14 visited declarations and no non-standard findings under the standard filter. It supplements, but does not replace, kernel checking.
+- CAP now has an explicit `CAP.lean` library root and Lake default targets for the library and executable. This corrects an earlier CI weakness: prior bare `lake build` runs printed “Nothing to build” because no default target was declared. Those earlier green build runs must not be treated as source verification. The current branch compiles the actual library and executable.
+
+## 10. Tools deliberately deferred
+
+- **LeanBlueprint / checkdecls:** add after the stable CAP theorem inventory and paper correspondence records exist.
+- **KnowTeX:** use when the formalization has a corresponding LaTeX/Markdown mathematical source to graph.
+- **Lean Atlas / importGraph:** add only after the core Lake dependency and toolchain compatibility review; they are useful for visualization, not proof checking.
+- **LeanExplore:** use for read-only lemma discovery; its results must be checked in Lean before use.
+- **ProofLoom:** specialized proof-obligation-driven research workflow, not a generic CAP dependency.
+- **ProofPatch / LeanTrail:** promising statement-review and paper-alignment aids, but not yet pinned as reproducible required CI dependencies.

@@ -44,10 +44,18 @@ theorem checked_proof_sound {Claim : Prop}
   | proved proofCertificate =>
       simp [checkedProof] at h
       cases h
-      exact proofCertificate.proof
+      exact certificate.proof
   | notEstablished reason =>
       simp [checkedProof] at h
   | unsupported reason =>
       simp [checkedProof] at h
+
+/-- A non-established proof attempt never yields a certificate. -/
+theorem checkedProof_notEstablished_none {Claim : Prop} (reason : String) :
+    checkedProof (ProofOutcome.notEstablished (Claim := Claim) reason) = none := rfl
+
+/-- An unsupported proof request never yields a certificate. -/
+theorem checkedProof_unsupported_none {Claim : Prop} (reason : String) :
+    checkedProof (ProofOutcome.unsupported (Claim := Claim) reason) = none := rfl
 
 end CAP.Interop

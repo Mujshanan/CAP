@@ -1,0 +1,14 @@
+{
+  "challenge_module": "CAPChallenge",
+  "solution_module": "CAP.Interop.GATTSInterface",
+  "theorem_names": [
+    "CAP.Interop.checked_proof_sound",
+    "CAP.Interop.checkedProof_notEstablished_none",
+    "CAP.Interop.checkedProof_unsupported_none"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
