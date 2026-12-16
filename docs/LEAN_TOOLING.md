@@ -89,12 +89,12 @@ CAP constructs and checks mathematical proof evidence. GATTS decides which proof
 ## 8. Active comparator and trust-audit workflow
 
 The `tools/lean-verification-stack-v1` branch adds:
-- `CAPChallenge.lean`: an independently authored challenge-side contract for `CAP.Interop.checked_proof_sound`; its proof is intentionally left as a challenge hole.
+- `CAPChallenge.lean`: a separately maintained challenge-side contract for `CAP.Interop.checked_proof_sound`; its proof is intentionally left as a challenge hole.
 - `comparator.json`: fixes the challenge module, solution module, theorem name and permitted standard axioms.
 - `CAP/TrustAudit.lean`: prints axiom dependencies for certificate soundness, certificate composition and the GATTS-facing checked-proof theorem.
 - `.github/workflows/lean-comparator.yml`: runs `lake comparator --paranoid --json` on Lean 4.35.0 in a clean, sandbox-capable Linux job, and separately prints the theorem trust-cone report.
 
-The challenge library is registered only in the isolated comparator CI checkout. The challenge's `sorry` is intentional and is not part of the normal CAP library's default paranoid-check target. Challenge-to-paper correspondence remains a separate human-reviewed obligation.
+The challenge library is registered only in the isolated comparator CI checkout. The challenge's `sorry` is intentional and is not part of the normal CAP library's default paranoid-check target. The challenge is a separate copy, not a third-party-authored specification. A human reviewer must validate challenge-to-paper correspondence before relying on it as an independent specification.
 
 
 ## 9. Additional active analysis and build-integrity correction
