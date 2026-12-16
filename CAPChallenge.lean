@@ -21,4 +21,14 @@ theorem checked_proof_sound {Claim : Prop}
     (h : checkedProof outcome = some certificate) : Claim := by
   sorry
 
+/-- Challenge statement: not-established never yields a proof certificate. -/
+theorem checkedProof_notEstablished_none {Claim : Prop} (reason : String) :
+    checkedProof (ProofOutcome.notEstablished (Claim := Claim) reason) = none := by
+  sorry
+
+/-- Challenge statement: unsupported never yields a proof certificate. -/
+theorem checkedProof_unsupported_none {Claim : Prop} (reason : String) :
+    checkedProof (ProofOutcome.unsupported (Claim := Claim) reason) = none := by
+  sorry
+
 end CAP.Interop
