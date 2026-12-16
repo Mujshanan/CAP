@@ -37,3 +37,8 @@ The initial shared benchmark is the Navier–Stokes/CMI correspondence audit inh
 See [Lean tooling and verification stack](docs/LEAN_TOOLING.md). The pinned Lean 4.19.0 build remains the compatibility baseline. A separate Lean 4.35.0 `lake check --paranoid` CI lane is enabled:
 
 - [Independent audit workflow](https://github.com/Mujshanan/CAP/actions/workflows/lean-independent-audit.yml)
+
+
+## Architecture boundary
+
+See [CAP ownership boundary](docs/ARCHITECTURE_BOUNDARY.md) and the [GATTS-CAP-CAL Protocol v1](https://github.com/Mujshanan/CAL/blob/architecture/three-layer-boundaries-v1/docs/integrations/GATTS_CAP_CAL_PROTOCOL_V1.md).
